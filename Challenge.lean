@@ -29,7 +29,11 @@ primitives (`ℕ`, `ℤ`, `ℝ`, `Nat.Prime`, `Nat.Coprime`, `Nat.primeFactors`,
 
 namespace AbcConsequencesChallenge
 
-/-- Under the finite-exception *abc* conjecture, the Fermat–Catalan solution set is finite. -/
+/-- Under the finite-exception *abc* conjecture, the set of distinct triples of powered values
+`(a^m, b^n, c^k)` solving the Fermat–Catalan equation (with `a, b, c, m, n, k > 0`,
+`a, b, c` pairwise coprime, `a^m + b^n = c^k`, and `1/m + 1/n + 1/k < 1`) is finite. Note
+that infinitely many exponent tuples can map to the same powered triple (e.g. `1^m + 2^3 = 3^2`
+for all `m > 6` gives `(1, 8, 9)`). -/
 theorem fermat_catalan_of_abc
     (habc : ∀ ε : ℝ, 0 < ε →
       {(a, b, c) : ℕ × ℕ × ℕ |
@@ -43,7 +47,11 @@ theorem fermat_catalan_of_abc
           ∑ i ∈ Finset.Icc 3 5, (1 / (f i : ℝ)) < 1 }).Finite := by
   sorry
 
-/-- Under the multiplicative-constant *abc* conjecture, the weak Hall conjecture holds for every `ε > 0`. -/
+/-- Under the multiplicative-constant *abc* conjecture, the weak Hall conjecture holds for every
+`ε > 0`. For `x ≠ 0` and `y ^ 2 ≠ x ^ 3`, this gives the ordinary real-power lower bound
+`|y ^ 2 - x ^ 3| > C * |x| ^ (1 / 2 - ε)`. Note that Lean also admits `x = 0, y ≠ 0`, using
+Mathlib's convention `(0 : ℝ) ^ r = 0` for all `r : ℝ` (including negative exponents when
+`ε > 1 / 2`), where the inequality reduces to `|y ^ 2| > 0`. -/
 theorem weak_hall_conjecture_of_abc
     (habc : ∀ ε : ℝ, 0 < ε → ∃ K : ℝ, 0 < K ∧
       ∀ a b c : ℕ, 0 < a → 0 < b → 0 < c →
@@ -54,8 +62,10 @@ theorem weak_hall_conjecture_of_abc
       ∀ x y : ℤ, y ^ 2 ≠ x ^ 3 → |((y ^ 2 - x ^ 3 : ℤ) : ℝ)| > C * (|((x : ℤ) : ℝ)|) ^ (2⁻¹ - ε) := by
   sorry
 
-/-- Under the multiplicative-constant *abc* conjecture, Pillai's equation `a * x^n - b * y^m = c` has
-finitely many solutions with `1 < x, y, m, n` and `(m, n) ≠ (2, 2)`. -/
+/-- Under the multiplicative-constant *abc* conjecture, for each fixed triple of positive
+natural numbers `a, b, c` (`0 < a`, `0 < b`, `0 < c`), Pillai's equation `a * x^n - b * y^m = c`
+has finitely many solutions `(x, y, m, n)` with `1 < x, y, m, n` and `(m, n) ≠ (2, 2)`. Fixing
+`c > 0` excludes degenerate cases like `x^3 - y^3 = 0` with infinitely many `x = y > 1`. -/
 theorem pillais_conjecture_of_abc
     (habc : ∀ ε : ℝ, 0 < ε → ∃ K : ℝ, 0 < K ∧
       ∀ a b c : ℕ, 0 < a → 0 < b → 0 < c →
