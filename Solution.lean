@@ -32,9 +32,9 @@ theorem fermat_catalan_of_abc
 
 /-- Under the multiplicative-constant *abc* conjecture, the weak Hall conjecture holds for every
 `ε > 0`. For `x ≠ 0` and `y ^ 2 ≠ x ^ 3`, this gives the ordinary real-power lower bound
-`|y ^ 2 - x ^ 3| > C * |x| ^ (1 / 2 - ε)`. Note that Lean also admits `x = 0, y ≠ 0`, using
-Mathlib's convention `(0 : ℝ) ^ r = 0` for all `r : ℝ` (including negative exponents when
-`ε > 1 / 2`), where the inequality reduces to `|y ^ 2| > 0`. -/
+`|y ^ 2 - x ^ 3| > C * |x| ^ (1 / 2 - ε)`. At `x = 0` (`y ≠ 0`), Mathlib evaluates `(0 : ℝ) ^ 0 = 1`
+when `ε = 1 / 2` (giving `y ^ 2 > C`, accommodated by taking `C < 1` since `y = ±1` is admissible)
+and `(0 : ℝ) ^ (1 / 2 - ε) = 0` for all other `ε > 0` (reducing to `y ^ 2 > 0`). -/
 theorem weak_hall_conjecture_of_abc
     (habc : ∀ ε : ℝ, 0 < ε → ∃ K : ℝ, 0 < K ∧
       ∀ a b c : ℕ, 0 < a → 0 < b → 0 < c →
