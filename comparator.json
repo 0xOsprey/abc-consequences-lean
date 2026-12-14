@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "AbcConsequencesChallenge.fermat_catalan_of_abc",
+    "AbcConsequencesChallenge.weak_hall_conjecture_of_abc",
+    "AbcConsequencesChallenge.pillais_conjecture_of_abc",
+    "AbcConsequencesChallenge.brocard_finite_of_abc",
+    "AbcConsequencesChallenge.infinite_non_wieferich_of_abc",
+    "AbcConsequencesChallenge.erdos_850_solutions_finite_of_abc",
+    "AbcConsequencesChallenge.erdos_woods_prime_dvd_of_abc",
+    "AbcConsequencesChallenge.erdos_woods_k2_infinite"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

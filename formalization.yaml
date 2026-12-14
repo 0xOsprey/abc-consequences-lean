@@ -1,0 +1,147 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Pure-Mathlib Conditional Consequences of the abc Conjecture and Erdős–Woods Sharpness"
+  description: >
+    A 100% pure-Mathlib (zero custom axioms, zero external non-Mathlib dependencies) Lean 4 (v4.36.0)
+    formalization proving six classical Diophantine reductions from the integer abc conjecture—the
+    Fermat–Catalan conjecture, Weak Hall conjecture (arbitrary exponent 1/2 - ε), Pillai's conjecture,
+    Overholt's finiteness theorem for Brocard's problem n! + 1 = m^2, Silverman's theorem on the
+    infinitude of non-Wieferich primes, and Langevin's k = 3 finiteness and full existential
+    Erdős–Woods conjecture—together with an unconditional proof that the Erdős–Woods conjecture
+    fails infinitely often at k = 2. Statements align directly with Google DeepMind's
+    FormalConjectures definitions.
+  authors:
+    - name: "0xOsprey"
+  responsible_maintainers:
+    - name: "0xOsprey"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Darmon–Granville / Fermat–Catalan finiteness from abc"
+    type: "folklore"
+    relationship: "independently-proves"
+    note: "Standard implication abc => finiteness of Fermat–Catalan solutions via sum(1/e_i) <= 41/42."
+    author_endorsement: "n/a"
+  - title: "Weak Hall conjecture from abc"
+    type: "folklore"
+    relationship: "independently-proves"
+    note: "Standard gcd-canceled abc reduction yielding |y^2 - x^3| > C * |x|^(1/2 - ε) for all ε > 0."
+    author_endorsement: "n/a"
+  - title: "Pillai's conjecture from abc"
+    type: "folklore"
+    relationship: "independently-proves"
+    note: "Standard gcd-canceled abc reduction bounding a * x^n - b * y^m = c for 1 < m, n and (m, n) != (2, 2)."
+    author_endorsement: "n/a"
+  - title: "The Diophantine equation n! + 1 = m^2 and the abc conjecture"
+    authors:
+      - name: "Marius Overholt"
+    id: "https://doi.org/10.1007/BF01451721"
+    type: "article"
+    relationship: "formalizes"
+    note: "Overholt (1993) conditional finiteness of Brocard's problem via primorial(n) <= 4^n."
+    author_endorsement: "not-contacted"
+  - title: "Wieferich's criterion and the abc-conjecture"
+    authors:
+      - name: "Joseph H. Silverman"
+    id: "https://doi.org/10.1016/0022-314X(88)90019-4"
+    type: "article"
+    relationship: "formalizes"
+    note: "Silverman (1988) conditional infinitude of non-Wieferich primes to every integer base a >= 2."
+    author_endorsement: "not-contacted"
+  - title: "Erdős–Woods conjecture (Langevin 1981 / k = 2 infinite sharpness)"
+    type: "folklore"
+    relationship: "independently-proves"
+    note: "Matches FormalConjectures/ErdosProblems/850.lean and unconditionally constructs k = 2 pairs r |-> (2^(r+2) - 2, 2^(r+2)*(2^(r+2) - 2))."
+    author_endorsement: "n/a"
+  - title: "Google DeepMind FormalConjectures reference definitions"
+    id: "https://github.com/google-deepmind/formal-conjectures"
+    type: "web post"
+    relationship: "adapts"
+    note: "Exact Lean types align with FermatCatalanConjecture.lean, Hall.lean, Catalan.lean, and ErdosProblems/850.lean."
+    author_endorsement: "not-contacted"
+
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11D41"
+    - "11D61"
+    - "11A07"
+    - "11B83"
+
+status:
+  scope: "All six conditional abc -> Diophantine implications plus unconditional k = 2 Erdős–Woods sharpness."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "AbcConsequencesChallenge.fermat_catalan_of_abc"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "AbcConsequencesChallenge.weak_hall_conjecture_of_abc"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "AbcConsequencesChallenge.pillais_conjecture_of_abc"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "AbcConsequencesChallenge.brocard_finite_of_abc"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "AbcConsequencesChallenge.infinite_non_wieferich_of_abc"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "AbcConsequencesChallenge.erdos_850_solutions_finite_of_abc"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "AbcConsequencesChallenge.erdos_woods_prime_dvd_of_abc"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "AbcConsequencesChallenge.erdos_woods_k2_infinite"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Antigravity"
+      tool_setup: "Lean 4 v4.36.0 local lake build + Mathlib cache + Palomar mechanical preflight"
+      cost:
+        wall_time: "1 hour"
+        spend_usd: "subscription-based usage"
+        hardware: "Apple Silicon local workstation"
+      prompting_notes: "Designed, proved, and compiled in pure Mathlib with zero non-standard imports or axioms."
+  notes: "Built collaboratively by 0xOsprey and Antigravity; kernel-verified with --trust=0 and autoImplicit=false."
+
+fidelity:
+  divergences: >
+    The first six results prove explicit conditional implications (`abc hypothesis -> target conjecture`)
+    using purely standard Mathlib primitives (`ℕ`, `ℤ`, `ℝ`, `Nat.Prime`, `Nat.Coprime`, `Nat.primeFactors`),
+    rather than asserting the abc conjecture as an axiom. Exact hypothesis and conclusion formulas match
+    Google DeepMind's FormalConjectures definitions for Fermat–Catalan, Weak Hall, Pillai, and Erdős Problem #850.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - name: "0xOsprey"
+  notes: "Verified locally via `lake build --trust=0`, `#print axioms`, and Palomar reusable submission workflow."
