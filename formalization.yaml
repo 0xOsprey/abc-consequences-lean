@@ -8,8 +8,9 @@ project:
     formalization proving six classical Diophantine reductions from the integer abc conjecture—the
     Fermat–Catalan conjecture, Weak Hall conjecture (arbitrary exponent 1/2 - ε), Pillai's conjecture,
     Overholt's finiteness theorem for Brocard's problem n! + 1 = m^2, Silverman's theorem on the
-    infinitude of non-Wieferich primes, and Langevin's k = 3 finiteness and full existential
-    Erdős–Woods conjecture—together with an unconditional proof that the Erdős–Woods conjecture
+    infinitude of non-Wieferich primes, and Langevin's (1993) k = 3 Erdős–Woods finiteness
+    theorem (from which the full existential Erdős–Woods conjecture is derived here)—together with
+    an unconditional proof that the Erdős–Woods conjecture
     fails infinitely often at k = 2. Statements align directly with Google DeepMind's
     FormalConjectures definitions.
   authors:
@@ -50,10 +51,33 @@ sources:
     relationship: "formalizes"
     note: "Silverman (1988) conditional infinitude of non-Wieferich primes to every integer base a >= 2."
     author_endorsement: "not-contacted"
-  - title: "Erdős–Woods conjecture (Langevin 1981 / k = 2 infinite sharpness)"
+  - title: "Cas d'égalité pour le théorème de Mason et applications de la conjecture (abc)"
+    authors:
+      - name: "Michel Langevin"
+    id: "https://zbmath.org/0788.11027"
+    type: "article"
+    relationship: "formalizes"
+    note: >
+      C. R. Acad. Sci. Paris Sér. I Math. 317 (1993), no. 5, 441–444 (Zbl 0788.11027; MR1239027).
+      Covers `erdos_850_solutions_finite_of_abc`: proves finiteness of k = 3 Erdős–Woods pairs from
+      the multiplicative-constant abc hypothesis at ε = 1/2 (matching FormalConjectures/ErdosProblems/850.lean).
+    author_endorsement: "not-contacted"
+  - title: "Full existential Erdős–Woods conjecture from abc"
     type: "folklore"
     relationship: "independently-proves"
-    note: "Matches FormalConjectures/ErdosProblems/850.lean and unconditionally constructs k = 2 pairs r |-> (2^(r+2) - 2, 2^(r+2)*(2^(r+2) - 2))."
+    note: >
+      Covers `erdos_woods_prime_dvd_of_abc`: derived in this development directly from the effective
+      k = 3 upper bound (`langevin_k3_bound_of_abc`, y + 1 < C^2) combined with Bertrand's postulate
+      (`Nat.exists_prime_lt_and_le_two_mul`) to exhibit k = C^2 + 1 with zero distinct matching pairs on ℕ.
+    author_endorsement: "n/a"
+  - title: "Unconditional k = 2 Erdős–Woods sharpness family (2^(r+2) - 2, 2^(r+2) * (2^(r+2) - 2))"
+    type: "folklore"
+    relationship: "independently-proves"
+    note: >
+      Covers `erdos_woods_k2_infinite`: unconditionally proves infinitely many k = 2 pairs satisfy
+      p | x + i <-> p | y + i for i < 2 via r |-> (2^(r+2) - 2, 2^(r+2) * (2^(r+2) - 2)).
+      This classical elementary family is widely circulated in the Erdős–Woods literature, but its
+      original historical attribution is unknown to the authors.
     author_endorsement: "n/a"
 
 related_formalizations:
